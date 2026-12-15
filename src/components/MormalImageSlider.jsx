@@ -7,6 +7,30 @@ function ImageSlider() {
   const [percentage, setPercentage] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const track = useRef(null);
+  const percentageRef = useRef(0);
+
+  const moveTrack = (nextPercentage) => {
+    percentageRef.current = nextPercentage;
+    setPercentage(nextPercentage);
+
+    track.current.animate(
+      {
+        transform: `translate(${nextPercentage}%, -50%)`,
+      },
+      { duration: 1200, fill: "forwards" }
+    );
+
+    [...track.current.children].map((image) => {
+      image.children[0].animate(
+        {
+          objectPosition: `${100 + nextPercentage}% center`,
+        },
+        { duration: 1200, fill: "forwards" }
+      );
+    });
+  };
+
+  const clampPercentage = (value) => Math.max(Math.min(value, 0), -100);
 
   const handleOnDown = (e) => {
     setMouseDownAt(e.clientX);
@@ -31,29 +55,35 @@ function ImageSlider() {
 
     const tpercentage = (mouseDelta / maxDelta) * -100;
     const nextPercentageUnconstrained = prevPercentage + tpercentage;
-    const nextPercentage = Math.max(
-      Math.min(nextPercentageUnconstrained, 0),
-      -100
-    );
-
-    setPercentage(nextPercentage);
-
-    track.current.animate(
-      {
-        transform: `translate(${nextPercentage}%, -50%)`,
-      },
-      { duration: 1200, fill: "forwards" }
-    );
-
-    [...track.current.children].map((image) => {
-      image.children[0].animate(
-        {
-          objectPosition: `${100 + nextPercentage}% center`,
-        },
-        { duration: 1200, fill: "forwards" }
-      );
-    });
+    moveTrack(clampPercentage(nextPercentageUnconstrained));
   }, [mouseCurrentX]);
+
+  React.useEffect(() => {
+    const element = track.current;
+    // Horizontal wheel input (trackpad swipes, Shift + mouse wheel) moves the track like a drag.
+    const handleWheel = (e) => {
+      const delta =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY)
+          ? e.deltaX
+          : e.shiftKey
+          ? e.deltaY
+          : 0;
+      if (!delta) return;
+
+      e.preventDefault();
+      const pixelsPerUnit =
+        e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerWidth : 1;
+      const nextPercentage = clampPercentage(
+        percentageRef.current -
+          ((delta * pixelsPerUnit) / element.scrollWidth) * 100
+      );
+      setPrevPercentage(nextPercentage);
+      moveTrack(nextPercentage);
+    };
+
+    element.addEventListener("wheel", handleWheel, { passive: false });
+    return () => element.removeEventListener("wheel", handleWheel);
+  }, []);
 
   React.useEffect(() => {
     track.current.addEventListener("mousedown", handleOnDown);
