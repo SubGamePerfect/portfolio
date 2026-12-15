@@ -1,36 +1,46 @@
-<div
-  class="header-container p-6 w-full justify-between flex flex-row fixed top-6 left-0 z-50 text-white"
+<nav
+  aria-label="Portfolio"
+  class="client-header sticky top-0 z-50 bg-black/70 text-white"
 >
   <div
-    class="group text-2xl leading-6 items-center justify-center flex flex-row gap-8 transition w-full"
+    class="group flex flex-wrap items-center justify-center gap-x-[clamp(0.75rem,4vw,2rem)] gap-y-2 text-base sm:text-2xl"
   >
     <a
       transition:name="header-works"
       href="/#works"
-      class="group-hover:opacity-30 hover:!opacity-100 hover:scale-125 origin-top ease-in-out duration-500 transition"
+      class="group-hover:opacity-30 hover:!opacity-100 motion-safe:hover:scale-125 origin-top motion-safe:transition-[opacity,transform] duration-500 ease-in-out"
     >
       Works
     </a>
     <a
       transition:name="header-clients"
       href="/#clients"
-      class="group-hover:opacity-30 hover:!opacity-100 transition ease-in-out duration-500 hover:scale-125 origin-top"
+      class="group-hover:opacity-30 hover:!opacity-100 motion-safe:hover:scale-125 origin-top motion-safe:transition-[opacity,transform] duration-500 ease-in-out"
     >
       Clients
     </a>
     <a
       transition:name="header-about"
       href="/about"
-      class="group-hover:opacity-30 hover:!opacity-100 hover:scale-125 origin-top ease-in-out duration-500 transition"
+      class="group-hover:opacity-30 hover:!opacity-100 motion-safe:hover:scale-125 origin-top motion-safe:transition-[opacity,transform] duration-500 ease-in-out"
     >
       About
     </a>
     <a
       transition:name="header-contact"
       href="/contact"
-      class="group-hover:opacity-30 hover:!opacity-100 hover:scale-125 origin-top ease-in-out duration-500 transition"
+      class="group-hover:opacity-30 hover:!opacity-100 motion-safe:hover:scale-125 origin-top motion-safe:transition-[opacity,transform] duration-500 ease-in-out"
     >
       Contact
     </a>
-  </div>
+  </nav>
+
+  <style>
+    .client-header {
+      padding-block: 0.75rem;
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+  </style>
 </div>

@@ -4,103 +4,23 @@ import ClientLayout from "../../layouts/ClientLayout.astro";
 
 <ClientLayout
   title="Lobby"
+  displayName="LobbyCRE"
+  roleLines={["Lead", "Frontend", "Developer"]}
   prevLink="/clients/collegeboard"
   nextLink="/clients/simplifyy"
   bgImgSrc="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80"
 >
-  <div class="flex flex-row justify-between gap-36">
-    <div class="2xl:flex flex-col hidden">
-      <div class="overflow-hidden">
-        <p class="translate-y-full font-thin text-7xl">LOBBYCRE</p>
-      </div>
-      <div class="overflow-hidden pt-4">
-        <p class="translate-y-full font-thin text-7xl">LOBBYCRE</p>
-      </div>
-      <div class="overflow-hidden pt-4">
-        <p class="translate-y-full font-thin text-7xl">LOBBYCRE</p>
-      </div>
-    </div>
-    <div class="flex flex-col">
-      <div class="overflow-hidden">
-        <p
-          class="translate-y-full font-thin sm:text-7xl text-5xl 2xl:hidden flex"
-        >
-          LOBBYCRE
-        </p>
-        <div class="overflow-hidden 2xl:pt-0 pt-4">
-          <p class="translate-y-full font-thin sm:text-7xl text-5xl">LEAD</p>
-        </div>
-        <div class="overflow-hidden pt-4">
-          <p class="translate-y-full font-thin sm:text-7xl text-5xl">
-            FRONTEND
-          </p>
-        </div>
-        <div class="overflow-hidden pt-4">
-          <p class="translate-y-full font-thin sm:text-7xl text-5xl">
-            DEVELOPER
-          </p>
-        </div>
-      </div>
-    </div>
-    <div class="2xl:flex flex-col hidden">
-      <div class="overflow-hidden">
-        <p class="translate-y-full font-thin text-7xl">LOBBYCRE</p>
-      </div>
-      <div class="overflow-hidden">
-        <p class="translate-y-full font-thin text-7xl">LOBBYCRE</p>
-      </div>
-    </div>
-  </div>
-  <div class="overflow-hidden pt-4">
-    <p class="translate-y-full font-thin text-base sm:text-4xl">
+  <div>
+    <p>
       Asset and portfolio management platform that centralizes your operational
       and financial data, allowing you to better visualize and analyze
       performance.
     </p>
   </div>
-  <div class="overflow-hidden pt-4">
-    <p class="translate-y-full font-thin text-base sm:text-4xl">
+  <div>
+    <p>
       Lobby CRE streamlines manual reporting by removing data silos across your
       entire organization.
     </p>
   </div>
 </ClientLayout>
-
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const pList = document.querySelectorAll("p");
-    const callback = (entries, observer) => {
-      let lastVisibleIndex = 0;
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("slideIn");
-          lastVisibleIndex = i;
-        }
-      });
-    };
-    const options = { rootMargin: "-10%" };
-    const myObserver = new IntersectionObserver(callback, options);
-
-    pList.forEach((p) => {
-      myObserver.observe(p);
-    });
-  });
-</script>
-
-<style>
-  .slideIn {
-    animation: slide 0.5s ease-in-out;
-    animation-delay: calc(var(--ao, 0) * 100ms);
-    animation-fill-mode: forwards;
-  }
-
-  @keyframes slide {
-    0% {
-      transform: translate3d(0, 110%, 0);
-    }
-
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-  }
-</style>

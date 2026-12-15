@@ -85,6 +85,15 @@ h1 {
   transform: rotateX(calc(var(--scroll) * -270deg));
 }
 
+.cube-right .cube-face-2 {
+  /* Keep the rotated link hit-testable in the cube's 3D context. */
+  overflow: visible;
+}
+
+.cube-right .cube-face-2 > div {
+  overflow: hidden;
+}
+
 .cube-image {
   width: 100%;
   height: 100%;

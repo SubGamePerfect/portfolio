@@ -52,12 +52,17 @@ export const Cube = ({}) => {
           </a>
 
           <a
-            className="cube-face-2 cube-face  linkwrap"
-            href="/projects"
+            className="cube-face-2 cube-face linkwrap"
+            href="https://jeopardy.allmon.digital/"
             target="_blank"
+            rel="noopener noreferrer"
           >
             <FramedCubeFace color="#DBCDF0">
-              <img src="projectshero.jpg" className="cube-image object-fill" />
+              <img
+                src="/jeopardy-collage.webp"
+                alt="Jeopardy! Pregame lobby, game board, selected clue, and player buzzer"
+                className="cube-image object-cover"
+              />
             </FramedCubeFace>
           </a>
           <a

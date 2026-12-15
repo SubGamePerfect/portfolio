@@ -2,37 +2,128 @@
 import { slide } from "astro/transitions";
 import HeaderBarTopAligned from "../components/HeaderBarTopAligned.astro";
 import Layout from "./Layout.astro";
-const { title, prevLink, nextLink, bgImgSrc } = Astro.props;
+
+interface Props {
+  title: string;
+  displayName?: string;
+  roleLines: string[];
+  prevLink: string;
+  nextLink: string;
+  bgImgSrc: string;
+}
+
+const { title, displayName = title, roleLines, prevLink, nextLink, bgImgSrc } =
+  Astro.props;
 ---
 
 <Layout title={title}>
-  <a
-    href={prevLink}
-    class="h-full sm:w-40 w-10 z-10 fixed left-0 hover:scale-150 hover:shadow-2xl shadow-stone-700 flex items-center justify-center transition cursor-pointer"
-  >
-    <i class="fa fa-lg fa-chevron-left text-white"></i>
-  </a>
-  <HeaderBarTopAligned />
-  <section
-    class="h-[calc(100dvh)] w-[calc(100dvw)] relative bg-black overflow-hidden no-scrollbar"
-    transition:animate={slide({ duration: "1s" })}
-  >
+  <div class="client-page relative isolate bg-black text-white">
     <img
-      class="object-cover object-center select-none absolute w-full h-full blur-[8px]"
+      class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover blur-[8px]"
+      alt=""
       draggable="false"
       src={bgImgSrc}
     />
-    <div id="fog" class="w-full h-full absolute opacity-40 bg-gray-700"></div>
-    <div
-      class="relative text-white text-5xl md:px-52 px-6 pt-40 overflow-scroll no-scrollbar"
+    <div class="pointer-events-none absolute inset-0 bg-gray-700/40"></div>
+    <HeaderBarTopAligned />
+    <section
+      class="client-content relative font-thin"
+      transition:animate={slide({ duration: "1s" })}
     >
-      <slot class="relative" />
-    </div>
-  </section>
-  <a
-    href={nextLink}
-    class="h-full sm:w-40 w-10 fixed right-0 top-0 hover:scale-150 hover:shadow-2xl shadow-stone-700 flex items-center justify-center transition cursor-pointer"
-  >
-    <i class="fa fa-lg fa-chevron-right text-white"></i>
-  </a>
+      <div class="client-headline grid gap-4 uppercase 2xl:grid-cols-3 2xl:gap-8">
+        <div class="space-y-4">
+          <div class="overflow-hidden">
+            <h1 class="client-slide">{displayName}</h1>
+          </div>
+          <div aria-hidden="true" class="hidden space-y-4 2xl:block">
+            {[1, 2].map(() => (
+              <div class="overflow-hidden"><div class="client-slide">{displayName}</div></div>
+            ))}
+          </div>
+        </div>
+        <div class="space-y-4">
+          {roleLines.map((line) => (
+            <div class="overflow-hidden"><div class="client-slide">{line}</div></div>
+          ))}
+        </div>
+        <div aria-hidden="true" class="hidden 2xl:block">
+          {[1, 2].map(() => (
+            <div class="overflow-hidden"><div class="client-slide">{displayName}</div></div>
+          ))}
+        </div>
+      </div>
+      <div class="client-copy mt-4 space-y-4">
+        <slot />
+      </div>
+    </section>
+    <a
+      href={prevLink}
+      aria-label="Previous client"
+      class="client-arrow left-0 hover:bg-black/50 focus-visible:bg-black/50"
+    >
+      <i class="fa fa-lg fa-chevron-left" aria-hidden="true"></i>
+    </a>
+    <a
+      href={nextLink}
+      aria-label="Next client"
+      class="client-arrow right-0 hover:bg-black/50 focus-visible:bg-black/50"
+    >
+      <i class="fa fa-lg fa-chevron-right" aria-hidden="true"></i>
+    </a>
+  </div>
 </Layout>
+
+<style>
+  .client-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .client-content {
+    padding: clamp(1.5rem, 6vh, 5.5rem) clamp(2.875rem, 9vw, 13rem) 2rem;
+    overflow-wrap: anywhere;
+  }
+
+  .client-headline {
+    font-size: clamp(1.75rem, 7vw, 4.5rem);
+    line-height: 1;
+  }
+
+  @media (min-width: 1536px) {
+    .client-headline {
+      font-size: clamp(2rem, 3vw, 4.5rem);
+    }
+  }
+
+  .client-copy {
+    font-size: clamp(1rem, 2.75vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .client-arrow {
+    position: fixed;
+    top: 50%;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    transform: translateY(-50%);
+  }
+
+  .client-copy > :global(div) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .client-slide,
+    .client-copy > :global(div > p) {
+      animation: client-slide-in 0.5s ease-in-out;
+    }
+  }
+
+  @keyframes client-slide-in {
+    from {
+      transform: translateY(105%);
+    }
+  }
+</style>
