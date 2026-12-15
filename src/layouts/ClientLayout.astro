@@ -17,6 +17,17 @@ const { title, displayName = title, roleLines, prevLink, nextLink, bgImgSrc } =
 ---
 
 <Layout title={title}>
+  <script is:inline>
+    // Hold the reveal until the thin font can paint; in-site navigations already have it.
+    (() => {
+      const root = document.documentElement;
+      if (root.dataset.astroTransition || !document.fonts?.load) return;
+      root.classList.add("client-reveal-pending");
+      const reveal = () => root.classList.remove("client-reveal-pending");
+      document.fonts.load("100 1em Montreal").then(reveal, reveal);
+      setTimeout(reveal, 2000);
+    })();
+  </script>
   <div class="client-page relative isolate bg-black text-white">
     <img
       class="pointer-events-none absolute inset-0 h-full w-full select-none object-cover blur-[8px]"
@@ -59,14 +70,14 @@ const { title, displayName = title, roleLines, prevLink, nextLink, bgImgSrc } =
     <a
       href={prevLink}
       aria-label="Previous client"
-      class="client-arrow left-0 hover:bg-black/50 focus-visible:bg-black/50"
+      class="h-full sm:w-40 w-10 z-10 fixed left-0 top-0 hover:scale-150 hover:shadow-2xl shadow-stone-700 flex items-center justify-center transition cursor-pointer"
     >
       <i class="fa fa-lg fa-chevron-left" aria-hidden="true"></i>
     </a>
     <a
       href={nextLink}
       aria-label="Next client"
-      class="client-arrow right-0 hover:bg-black/50 focus-visible:bg-black/50"
+      class="h-full sm:w-40 w-10 z-10 fixed right-0 top-0 hover:scale-150 hover:shadow-2xl shadow-stone-700 flex items-center justify-center transition cursor-pointer"
     >
       <i class="fa fa-lg fa-chevron-right" aria-hidden="true"></i>
     </a>
@@ -79,9 +90,22 @@ const { title, displayName = title, roleLines, prevLink, nextLink, bgImgSrc } =
     min-height: 100dvh;
   }
 
+  /* Side padding clears the full-height arrow bars (w-10, then sm:w-40). */
   .client-content {
-    padding: clamp(1.5rem, 6vh, 5.5rem) clamp(2.875rem, 9vw, 13rem) 2rem;
+    padding: clamp(1.5rem, 6vh, 5.5rem) 3rem 2rem;
     overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 640px) {
+    .client-content {
+      padding-inline: 11rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .client-content {
+      padding-inline: 13rem;
+    }
   }
 
   .client-headline {
@@ -100,16 +124,6 @@ const { title, displayName = title, roleLines, prevLink, nextLink, bgImgSrc } =
     line-height: 1.2;
   }
 
-  .client-arrow {
-    position: fixed;
-    top: 50%;
-    display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    transform: translateY(-50%);
-  }
-
   .client-copy > :global(div) {
     overflow: hidden;
   }
@@ -117,13 +131,24 @@ const { title, displayName = title, roleLines, prevLink, nextLink, bgImgSrc } =
   @media (prefers-reduced-motion: no-preference) {
     .client-slide,
     .client-copy > :global(div > p) {
-      animation: client-slide-in 0.5s ease-in-out;
+      animation: client-slide-in 0.5s ease-in-out both;
+    }
+
+    /* Astro keeps this attribute after in-site navigation; wait for the 1s page slide. */
+    :global(html[data-astro-transition]) .client-slide,
+    :global(html[data-astro-transition]) .client-copy > :global(div > p) {
+      animation-delay: 0.8s;
+    }
+
+    :global(html.client-reveal-pending) .client-slide,
+    :global(html.client-reveal-pending) .client-copy > :global(div > p) {
+      animation-play-state: paused;
     }
   }
 
   @keyframes client-slide-in {
     from {
-      transform: translateY(105%);
+      transform: translateY(110%);
     }
   }
 </style>

@@ -1,46 +1,43 @@
-<nav
-  aria-label="Portfolio"
-  class="client-header sticky top-0 z-50 bg-black/70 text-white"
->
+<nav aria-label="Portfolio" class="client-header relative z-50 text-white">
   <div
-    class="group flex flex-wrap items-center justify-center gap-x-[clamp(0.75rem,4vw,2rem)] gap-y-2 text-base sm:text-2xl"
+    class="group flex flex-wrap items-center justify-center gap-x-[clamp(0.75rem,4vw,2rem)] gap-y-2 text-xl sm:text-2xl leading-6"
   >
     <a
       transition:name="header-works"
       href="/#works"
-      class="group-hover:opacity-30 hover:!opacity-100 motion-safe:hover:scale-125 origin-top motion-safe:transition-[opacity,transform] duration-500 ease-in-out"
+      class="group-hover:opacity-30 hover:!opacity-100 hover:scale-125 origin-top ease-in-out duration-500 transition"
     >
       Works
     </a>
     <a
       transition:name="header-clients"
       href="/#clients"
-      class="group-hover:opacity-30 hover:!opacity-100 motion-safe:hover:scale-125 origin-top motion-safe:transition-[opacity,transform] duration-500 ease-in-out"
+      class="group-hover:opacity-30 hover:!opacity-100 transition ease-in-out duration-500 hover:scale-125 origin-top"
     >
       Clients
     </a>
     <a
       transition:name="header-about"
       href="/about"
-      class="group-hover:opacity-30 hover:!opacity-100 motion-safe:hover:scale-125 origin-top motion-safe:transition-[opacity,transform] duration-500 ease-in-out"
+      class="group-hover:opacity-30 hover:!opacity-100 hover:scale-125 origin-top ease-in-out duration-500 transition"
     >
       About
     </a>
     <a
       transition:name="header-contact"
       href="/contact"
-      class="group-hover:opacity-30 hover:!opacity-100 motion-safe:hover:scale-125 origin-top motion-safe:transition-[opacity,transform] duration-500 ease-in-out"
+      class="group-hover:opacity-30 hover:!opacity-100 hover:scale-125 origin-top ease-in-out duration-500 transition"
     >
       Contact
     </a>
-  </nav>
+  </div>
+</nav>
 
-  <style>
-    .client-header {
-      padding-block: 0.75rem;
-      padding-top: max(0.75rem, env(safe-area-inset-top));
-      padding-left: max(0.75rem, env(safe-area-inset-left));
-      padding-right: max(0.75rem, env(safe-area-inset-right));
-    }
-  </style>
-</div>
+<style>
+  /* In normal flow, so it scrolls with the page and can't be clipped by the top edge. */
+  .client-header {
+    padding: max(3rem, calc(env(safe-area-inset-top) + 1.5rem))
+      max(1.5rem, env(safe-area-inset-right)) 1.5rem
+      max(1.5rem, env(safe-area-inset-left));
+  }
+</style>
