@@ -85,12 +85,12 @@ h1 {
   transform: rotateX(calc(var(--scroll) * -270deg));
 }
 
-.cube-right .cube-face-2 {
-  /* Keep the rotated link hit-testable in the cube's 3D context. */
+.cube-right :is(.cube-face-2, .cube-face-4) {
+  /* Keep the rotated links hit-testable in the cube's 3D context. */
   overflow: visible;
 }
 
-.cube-right .cube-face-2 > div {
+.cube-right :is(.cube-face-2, .cube-face-4) > div {
   overflow: hidden;
 }
 
