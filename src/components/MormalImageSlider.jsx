@@ -60,8 +60,12 @@ function ImageSlider() {
 
   React.useEffect(() => {
     const element = track.current;
-    // Horizontal wheel input (trackpad swipes, Shift + mouse wheel) moves the track like a drag.
+    // Horizontal wheel input (trackpad swipes, Shift + mouse wheel) anywhere in the
+    // track's vertical band moves the track like a drag.
     const handleWheel = (e) => {
+      const { top, bottom } = element.getBoundingClientRect();
+      if (e.clientY < top || e.clientY > bottom) return;
+
       const delta =
         Math.abs(e.deltaX) > Math.abs(e.deltaY)
           ? e.deltaX
@@ -81,8 +85,8 @@ function ImageSlider() {
       moveTrack(nextPercentage);
     };
 
-    element.addEventListener("wheel", handleWheel, { passive: false });
-    return () => element.removeEventListener("wheel", handleWheel);
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    return () => window.removeEventListener("wheel", handleWheel);
   }, []);
 
   React.useEffect(() => {
