@@ -19,6 +19,10 @@ import { slide } from "astro:transitions";
 </HomeLayout>
 
 <style>
+  :global(html.clients-gesture-guard) {
+    overscroll-behavior-x: none;
+  }
+
   .spin-track {
     height: 300vh;
   }

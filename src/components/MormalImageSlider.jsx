@@ -61,11 +61,34 @@ function ImageSlider() {
   React.useEffect(() => {
     const element = track.current;
     const carousel = element.closest(".clients-container");
-    // Keep horizontal trackpad gestures within the Clients section, including at
-    // the carousel endpoints where the translated track can't scroll any further.
+    const root = document.documentElement;
+    let cursor = null;
+
+    // Scrolling can move the carousel under a stationary cursor without updating :hover.
+    const updateGestureGuard = () => {
+      const { left, right, top, bottom } = carousel.getBoundingClientRect();
+      const inside =
+        cursor !== null &&
+        cursor.x >= left &&
+        cursor.x < right &&
+        cursor.y >= top &&
+        cursor.y < bottom;
+      root.classList.toggle("clients-gesture-guard", inside);
+      return inside;
+    };
+
+    const updateCursor = (event) => {
+      cursor = { x: event.clientX, y: event.clientY };
+      return updateGestureGuard();
+    };
+
+    const clearCursor = () => {
+      cursor = null;
+      root.classList.remove("clients-gesture-guard");
+    };
+
     const handleWheel = (e) => {
-      const { top, bottom } = carousel.getBoundingClientRect();
-      if (e.clientY < top || e.clientY > bottom) return;
+      if (!updateCursor(e)) return;
 
       const delta =
         Math.abs(e.deltaX) > Math.abs(e.deltaY)
@@ -87,7 +110,20 @@ function ImageSlider() {
     };
 
     window.addEventListener("wheel", handleWheel, { passive: false });
-    return () => window.removeEventListener("wheel", handleWheel);
+    window.addEventListener("mousemove", updateCursor);
+    window.addEventListener("scroll", updateGestureGuard, { passive: true });
+    window.addEventListener("resize", updateGestureGuard);
+    window.addEventListener("blur", clearCursor);
+    root.addEventListener("mouseleave", clearCursor);
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("mousemove", updateCursor);
+      window.removeEventListener("scroll", updateGestureGuard);
+      window.removeEventListener("resize", updateGestureGuard);
+      window.removeEventListener("blur", clearCursor);
+      root.removeEventListener("mouseleave", clearCursor);
+      clearCursor();
+    };
   }, []);
 
   React.useEffect(() => {
