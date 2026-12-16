@@ -39,6 +39,7 @@ const { title, displayName = title, roleLines, prevLink, nextLink, bgImgSrc } =
     <HeaderBarTopAligned />
     <section
       class="client-content relative font-thin"
+      transition:name="client-content"
       transition:animate={slide({ duration: "1s" })}
     >
       <div class="client-headline grid gap-4 uppercase 2xl:grid-cols-3 2xl:gap-8">
@@ -70,6 +71,7 @@ const { title, displayName = title, roleLines, prevLink, nextLink, bgImgSrc } =
     <a
       href={prevLink}
       aria-label="Previous client"
+      data-client-previous
       class="h-full sm:w-40 w-10 z-10 fixed left-0 top-0 hover:scale-150 hover:shadow-2xl shadow-stone-700 flex items-center justify-center transition cursor-pointer"
     >
       <i class="fa fa-lg fa-chevron-left" aria-hidden="true"></i>
@@ -84,7 +86,59 @@ const { title, displayName = title, roleLines, prevLink, nextLink, bgImgSrc } =
   </div>
 </Layout>
 
+<script>
+  const root = document.documentElement;
+  // Astro preserves data-astro-* attributes when swapping pages.
+  const directionAttribute = "data-astro-client-previous";
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey ||
+        !(event.target instanceof Element)
+      ) {
+        return;
+      }
+
+      const link = event.target.closest("a[href]");
+      if (link) {
+        root.toggleAttribute(
+          directionAttribute,
+          link.hasAttribute("data-client-previous")
+        );
+      }
+    },
+    { capture: true }
+  );
+
+  window.addEventListener("popstate", () =>
+    root.removeAttribute(directionAttribute)
+  );
+</script>
+
 <style>
+  :global(html[data-astro-client-previous])::view-transition-old(client-content) {
+    animation-name: astroFadeOut, astroSlideToRight;
+  }
+
+  :global(html[data-astro-client-previous])::view-transition-new(client-content) {
+    animation-name: astroFadeIn, astroSlideFromLeft;
+  }
+
+  :global(html[data-astro-client-previous][data-astro-transition-fallback="old"]) .client-content {
+    animation-name: astroFadeOut, astroSlideToRight;
+  }
+
+  :global(html[data-astro-client-previous][data-astro-transition-fallback="new"]) .client-content {
+    animation-name: astroFadeIn, astroSlideFromLeft;
+  }
+
   .client-page {
     min-height: 100vh;
     min-height: 100dvh;

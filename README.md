@@ -6,7 +6,9 @@ This repo serves as both a portfolio piece, and experimentation sandbox. please 
 
 The projects cube shows [Jeopardy!](https://jeopardy.allmon.digital/), Spotter.gg, Escape Overseer, and UNHhhh in that order. The Jeopardy! preview shows a three-player lobby, the game board, a selected clue, and the player buzzer.
 
-Client profiles share a CSS-only slide-in that respects reduced-motion settings. On short screens, scroll to read the full profile.
+On the home page, use a horizontal trackpad swipe, Shift + mouse wheel, or drag to move through the Clients carousel. Horizontal overscroll is contained in the Clients section without blocking vertical page scrolling.
+
+Client profiles slide in from the side of the navigation arrow you select and respect reduced-motion settings. On short screens, scroll to read the full profile.
 
 ## 🧞 Commands
 
