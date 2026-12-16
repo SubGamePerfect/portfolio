@@ -60,10 +60,11 @@ function ImageSlider() {
 
   React.useEffect(() => {
     const element = track.current;
-    // Horizontal wheel input (trackpad swipes, Shift + mouse wheel) anywhere in the
-    // track's vertical band moves the track like a drag.
+    const carousel = element.closest(".clients-container");
+    // Keep horizontal trackpad gestures within the Clients section, including at
+    // the carousel endpoints where the translated track can't scroll any further.
     const handleWheel = (e) => {
-      const { top, bottom } = element.getBoundingClientRect();
+      const { top, bottom } = carousel.getBoundingClientRect();
       if (e.clientY < top || e.clientY > bottom) return;
 
       const delta =
