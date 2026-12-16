@@ -43,24 +43,27 @@ export const Cube = ({}) => {
         <div className="cube cube-right">
           <a
             className="cube-face-1 cube-face linkwrap"
-            href="https://allmon.digital/unhhhh"
+            href="https://jeopardy.allmon.digital/"
             target="_blank"
+            rel="noopener noreferrer"
           >
             <FramedCubeFace color="#C6DEF1">
-              <img src="comicqueen3.png" className="cube-image object-cover" />
+              <img
+                src="/jeopardy-collage.webp"
+                alt="Jeopardy! Pregame lobby, game board, selected clue, and player buzzer"
+                className="cube-image object-cover"
+              />
             </FramedCubeFace>
           </a>
 
           <a
             className="cube-face-2 cube-face linkwrap"
-            href="https://jeopardy.allmon.digital/"
+            href="https://spotter.gg"
             target="_blank"
-            rel="noopener noreferrer"
           >
             <FramedCubeFace color="#DBCDF0">
               <img
-                src="/jeopardy-collage.webp"
-                alt="Jeopardy! Pregame lobby, game board, selected clue, and player buzzer"
+                src="Spottergglogo1.webp"
                 className="cube-image object-cover"
               />
             </FramedCubeFace>
@@ -80,15 +83,12 @@ export const Cube = ({}) => {
             </FramedCubeFace>
           </a>
           <a
-            className="cube-face-4 cube-face  linkwrap"
-            href="https://spotter.gg"
+            className="cube-face-4 cube-face linkwrap"
+            href="https://allmon.digital/unhhhh"
             target="_blank"
           >
             <FramedCubeFace color="#FAEDCB">
-              <img
-                src="Spottergglogo1.webp"
-                className="cube-image object-cover"
-              />
+              <img src="comicqueen3.png" className="cube-image object-cover" />
             </FramedCubeFace>
           </a>
         </div>

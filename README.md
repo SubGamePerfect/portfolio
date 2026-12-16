@@ -4,7 +4,7 @@ This repo serves as both a portfolio piece, and experimentation sandbox. please 
 
 ## Hosted at a <https://allmon.digital>
 
-The projects cube links to [Jeopardy!](https://jeopardy.allmon.digital/). Its preview shows a three-player lobby, the game board, a selected clue, and the player buzzer.
+The projects cube shows [Jeopardy!](https://jeopardy.allmon.digital/), Spotter.gg, Escape Overseer, and UNHhhh in that order. The Jeopardy! preview shows a three-player lobby, the game board, a selected clue, and the player buzzer.
 
 Client profiles share a CSS-only slide-in that respects reduced-motion settings. On short screens, scroll to read the full profile.
 
